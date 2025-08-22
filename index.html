@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <div class="game-controls">
+                <div class="mine-counter">
+                    <span class="counter-label">Mines:</span>
+                    <span id="mine-count">010</span>
+                </div>
+                
+                <button id="reset-btn" class="reset-button">
+                    🙂
+                </button>
+                
+                <div class="timer">
+                    <span class="timer-label">Time:</span>
+                    <span id="time-count">000</span>
+                </div>
+            </div>
+            
+            <div class="difficulty-selector">
+                <button class="difficulty-btn active" data-difficulty="beginner">
+                    Beginner (9x9)
+                </button>
+                <button class="difficulty-btn" data-difficulty="intermediate">
+                    Intermediate (16x16)
+                </button>
+                <button class="difficulty-btn" data-difficulty="expert">
+                    Expert (30x16)
+                </button>
+                <button id="reveal-all-btn" class="reveal-all-button">
+                    Reveal All
+                </button>
+            </div>
+        </header>
+        
+        <main class="game-board">
+            <div id="grid-container" class="grid-container">
+                <!-- Cells will be dynamically generated here -->
+            </div>
+            
+            <div id="game-status" class="game-status hidden">
+                <div class="status-message">
+                    <h2 id="status-text">You Win!</h2>
+                    <div id="win-stats" class="win-stats hidden">
+                        <p>Time: <span id="final-time">000</span> seconds</p>
+                        <p>Rank: <span id="final-rank">#1</span></p>
+                    </div>
+                    <button id="new-game-btn" class="new-game-button">
+                        New Game
+                    </button>
+                    <button id="leaderboard-btn" class="leaderboard-button">
+                        Leaderboard
+                    </button>
+                </div>
+            </div>
+            
+            <div id="leaderboard-modal" class="leaderboard-modal hidden">
+                <div class="leaderboard-content">
+                    <h2>Leaderboard</h2>
+                    <div class="difficulty-tabs">
+                        <button class="tab-btn active" data-difficulty="beginner">Beginner</button>
+                        <button class="tab-btn" data-difficulty="intermediate">Intermediate</button>
+                        <button class="tab-btn" data-difficulty="expert">Expert</button>
+                    </div>
+                    <div id="leaderboard-list" class="leaderboard-list">
+                        <!-- Scores will be populated here -->
+                    </div>
+                    <button id="close-leaderboard-btn" class="close-leaderboard-button">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="game-footer">
+            <div class="game-instructions">
+                <p>Left click to reveal • Right click to flag</p>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
